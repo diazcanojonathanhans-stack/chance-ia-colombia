@@ -26,12 +26,13 @@
 <label>Modalidad<select id="draw"><option>Día</option><option>Noche</option><option>Mañana</option><option>Tarde</option></select></label>
 <label>Fecha<input id="date" type="date"></label>
 <label>Número ganador (4 cifras)<input id="number" inputmode="numeric" maxlength="4" placeholder="Ej. 0427"></label>
+<label>Quinta cifra adicional (solo si aplica)<input id="quinta" inputmode="numeric" maxlength="1" placeholder="Opcional"></label>
 <label>Fuente / observación<input id="source" placeholder="Ej. resultado oficial"></label>
 </div>
 <button id="add" class="primary">Guardar resultado</button>
 <p id="message" class="message"></p>
 <hr>
-<h2>Importar históricos CSV</h2><p class="muted">Columnas requeridas: fecha,juego,modalidad,numero. Mantén los ceros iniciales en la columna numero (texto).</p>
+<h2>Importar históricos CSV</h2><p class="muted">Columnas: fecha,juego,modalidad,numero,fuente,quinta. La quinta cifra es opcional y se guarda separada; conserva los ceros iniciales.</p>
 <input type="file" id="csv" accept=".csv,text/csv">
 <button id="import" class="secondary">Importar archivo</button>
 <p class="muted">Formato de ejemplo incluido: <a href="ejemplo.csv" download>descargar CSV de ejemplo</a>.</p>
@@ -51,7 +52,7 @@
 </section>
 <section id="help" class="panel">
 <h2>Cómo usar la versión 1</h2>
-<ol><li>Registra resultados manualmente o importa un CSV confiable.</li><li>Usa un registro por sorteo, con fecha, juego, modalidad y número de cuatro cifras.</li><li>En Análisis, selecciona juego, modalidad y periodo.</li><li>Revisa frecuencias por posición y terminaciones. Las frecuencias describen el pasado, no predicen el siguiente sorteo.</li></ol>
+<ol><li>Registra resultados manualmente o importa un CSV confiable.</li><li>Usa un registro por sorteo, con fecha, juego, modalidad y número ganador de cuatro cifras. La quinta cifra adicional, cuando exista, va en su campo separado.</li><li>En Análisis, selecciona juego, modalidad y periodo.</li><li>Revisa frecuencias por posición y terminaciones. Las frecuencias describen el pasado, no predicen el siguiente sorteo.</li></ol>
 <div class="notice"><b>Importante:</b> En un sorteo justo, cada número de cuatro cifras tiene la misma probabilidad teórica (1 entre 10.000). Que una cifra haya salido más o menos veces no hace que esté “debida” ni que tenga más probabilidad en el próximo sorteo. No apuestes dinero que necesites.</div>
 <h3>Instalar en Android</h3><p>Publica esta carpeta en un hosting HTTPS (por ejemplo, GitHub Pages). Abre la dirección en Chrome Android, toca ⋮ y elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>. Los datos se guardan localmente en ese navegador; exporta copias de seguridad periódicamente.</p>
 <h3>Alcance de esta versión</h3><p>Esta primera versión funciona sin conexión después de cargarla, guarda datos en el dispositivo y calcula estadísticas descriptivas. No descarga automáticamente resultados ni contiene datos históricos inventados. La conexión con fuentes oficiales y la sincronización en la nube se añadirán cuando se definan fuentes y permisos de acceso.</p>
